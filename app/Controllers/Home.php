@@ -9,13 +9,13 @@ class Home extends BaseController
         return view('v_home');
     }
 
-    public function produk(): string
+    //Method Profil
+    public function profil()
     {
-        return view('v_produk');
-    }
+        if (!session()->get('isLoggedIn')) {
+            return redirect()->to('/login');
+        }
 
-    public function keranjang(): string
-    {
-        return view('v_keranjang');
+        return view('v_profil');
     }
 }

@@ -7,43 +7,53 @@ use CodeIgniter\HTTP\ResponseInterface;
 
 class AuthController extends BaseController
 {
-   function __construct()
-{
+    function __construct()
+    {
     helper('form');
-}
+    }
 
-public function login()
-{
+    public function login()
+    {
     if ($this->request->getPost()) {
         $username = $this->request->getVar('username');
         $password = $this->request->getVar('password');
 
-        $dataUser = ['username' => 'april', 'password' => '202cb962ac59075b964b07152d234b70', 'role' => 'admin']; // passw 123
+        $dataUser = [
+            'username' => 'Tri', 
+            'password' => '202cb962ac59075b964b07152d234b70', 
+            'role' => 'admin', 
+            'email' => 'trihandayani@gmail.com'
+            ];
 
         if ($username == $dataUser['username']) {
             if (md5($password) == $dataUser['password']) {
                 session()->set([
                     'username' => $dataUser['username'],
                     'role' => $dataUser['role'],
-                    'isLoggedIn' => TRUE
+                    'isLoggedIn' => TRUE,
+                    'email'       => $dataUser['email'],       // ← tambah ini
+                    'waktu_login' => date('Y-m-d H:i:s'),      // ← tambah ini
+                    'status'      => 'Sudah Login',  
+
                 ]);
 
                 return redirect()->to(base_url('/'));
             } else {
                 session()->setFlashdata('failed', 'Username & Password Salah');
                 return redirect()->back();
-            }
+                }
         } else {
             session()->setFlashdata('failed', 'Username Tidak Ditemukan');
             return redirect()->back();
-        }
+            }
     } else {
         return view('v_login');
+        }
     }
-}
-public function logout()
-{
+
+    public function logout()
+    {
     session()->destroy();
     return redirect()->to('login');
-}
+    }
 }
