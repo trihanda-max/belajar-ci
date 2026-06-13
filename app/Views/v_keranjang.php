@@ -36,10 +36,8 @@ if (session()->getFlashData('success')) {
                     <td><input type="number" min="1" name="qty<?= $i++ ?>" class="form-control" value="<?= $item['qty'] ?>"></td>
 <td><?= number_to_currency($item['subtotal'], 'IDR') ?></td>
 <td>
-    aksi
+    <a href="<?= base_url('keranjang/delete/' . $item['rowid'] . '') ?>" class="btn btn-danger"><i class="bi bi-trash"></i></a>
 </td>
-
-<a href="<?= base_url('keranjang/delete/' . $item['rowid'] . '') ?>" class="btn btn-danger"><i class="bi bi-trash"></i></a>
                 </tr>
         <?php
             endforeach;
@@ -55,6 +53,7 @@ if (session()->getFlashData('success')) {
 <button type="submit" class="btn btn-primary">Perbarui Keranjang</button>
  
 <a class="btn btn-warning" href="<?= base_url() ?>keranjang/clear">Kosongkan Keranjang</a>
+<a class="btn btn-success" href="<?= base_url('checkout') ?>">Selesai Belanja</a>
 
 <?= form_close() ?>
 <?= $this->endSection() ?>
