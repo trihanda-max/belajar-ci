@@ -4,6 +4,7 @@ namespace App\Controllers\Api;
 
 use App\Controllers\BaseController;
 use CodeIgniter\HTTP\ResponseInterface;
+ 
 use App\Models\TransactionModel;
 use App\Models\TransactionDetailModel;
 
@@ -14,9 +15,9 @@ class TransaksiController extends BaseController
     private $token;
 
     function __construct()
-    {
-        $this->transactionModel = new TransactionModel();
-        $this->transactionDetailModel = new TransactionDetailModel();
+    {  
+        $this->transactionModel = new TransactionModel(); 
+        $this->transactionDetailModel = new TransactionDetailModel(); 
         $this->token = env('MY_API_KEY');
     }
 
@@ -42,17 +43,17 @@ class TransaksiController extends BaseController
                     ->setJSON([
                         'status'  => false,
                         'message' => 'Unauthorized'
-                    ]);
+        ]);
     }
 
     public function index()
     {
-        if (!$this->authenticate()) {
+        if (! $this->authenticate()) {
             return $this->unauthorized();
         }
 
         $start = $this->request->getGet('start');
-        $end   = $this->request->getGet('end');
+        $end   = $this->request->getGet('end'); 
 
         $page    = (int) ($this->request->getGet('page') ?? 1);
         $perPage = (int) ($this->request->getGet('per_page') ?? 10);
@@ -63,18 +64,20 @@ class TransaksiController extends BaseController
         if ($start && $end) {
             $query->where('created_at >=', $start)->where('created_at <=', $end);
         }
-
+        
         // Pagination
         $transactions = $query->paginate($perPage, 'default', $page);
 
         // Ambil ID transaksi
         $transactionIds = [];
+
         if (!empty($transactions)) {
             $transactionIds = array_column($transactions, 'id');
         }
 
         // Ambil detail + produk
         $products = [];
+
         if (!empty($transactionIds)) {
             $products = $this->transactionDetailModel->getProductsByTransactionIds($transactionIds);
         }
@@ -92,7 +95,7 @@ class TransaksiController extends BaseController
                 'start' => $start,
                 'end'   => $end,
             ],
-            'data'       => $transactions,
+            'data' => $transactions,
             'pagination' => [
                 'current_page' => $page,
                 'per_page'     => $perPage,

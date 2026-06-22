@@ -1,14 +1,4 @@
-### index - halaman 1
-GET http://localhost:8080/api/products?page=1&per_page=1
-Accept: application/json
-Authorization: Bearer my-secret-token
-
-### index - halaman 2
-GET http://localhost:8080/api/products?page=2&per_page=1
-Accept: application/json
-Authorization: Bearer my-secret-token
-
-### index - halaman 3
+### index
 GET http://localhost:8080/api/products?page=3&per_page=1
 Accept: application/json
 Authorization: Bearer my-secret-token
@@ -29,7 +19,7 @@ Content-Type: application/json
 }
 
 ### update all field
-PUT http://localhost:8080/api/products/11
+PUT http://localhost:8080/api/products/24
 Authorization: Bearer my-secret-token
 Content-Type: application/json
 
@@ -40,14 +30,14 @@ Content-Type: application/json
 }
 
 ### update some field
-PATCH http://localhost:8080/api/products/11
+PATCH http://localhost:8080/api/products/24
 Authorization: Bearer my-secret-token
 Content-Type: application/json
 
-{
+{ 
   "jumlah": 25
 }
 
 ### delete
-DELETE http://localhost:8080/api/products/11
+DELETE http://localhost:8080/api/products/7
 Authorization: Bearer my-secret-token

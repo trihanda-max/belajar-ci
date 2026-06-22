@@ -4,17 +4,18 @@ namespace App\Controllers;
 
 use App\Controllers\BaseController;
 use CodeIgniter\HTTP\ResponseInterface;
+
 use App\Models\ProductModel;
 use Dompdf\Dompdf;
 
 class ProdukController extends BaseController
 {
-    protected $productModel;
+    protected $productModel; 
 
     function __construct()
     {
-        helper('form');
         $this->productModel = new ProductModel();
+        helper('form');
     }
 
     public function index()
@@ -25,7 +26,7 @@ class ProdukController extends BaseController
     }
 
     public function create()
-{
+    {
     $dataFoto = $this->request->getFile('foto');
 
     $dataForm = [
@@ -44,40 +45,10 @@ class ProdukController extends BaseController
     $this->productModel->insert($dataForm);
 
     return redirect('produk')->with('success', 'Data Berhasil Ditambah');
-} 
+    }
 
-public function download()
-{
-    // Ambil data produk dari database
-    $products = $this->productModel->findAll();
-
-    // Render view menjadi HTML
-    $html = view('produk/download_pdf', [
-        'products' => $products
-    ]);
-
-    // Nama file PDF
-    $filename = date('Y-m-d-H-i-s') . '-produk.pdf';
-
-    // Inisialisasi Dompdf
-    $dompdf = new Dompdf();
-
-    // Load HTML ke Dompdf
-    $dompdf->loadHtml($html);
-
-    // Setting ukuran kertas dan orientasi
-    $dompdf->setPaper('A4', 'portrait');
-
-    // Generate PDF
-    $dompdf->render();
-
-    // Download / tampilkan PDF
-    $dompdf->stream($filename, [
-        'Attachment' => true
-    ]);
-}
-public function edit($id)
-{
+    public function edit($id)
+    {
     $dataProduk = $this->productModel->find($id);
 
     $dataForm = [
@@ -101,16 +72,47 @@ public function edit($id)
         }
     }
 
-    $this->productModel->update($id, $dataForm);
+        $this->productModel->update($id, $dataForm);
 
-    return redirect('produk')->with('success', 'Data Berhasil Diubah');
-}
+        return redirect('produk')->with('success', 'Data Berhasil Diubah');
+    }
 
-public function delete($id)
-{
+    public function delete($id)
+    {
     $dataProduk = $this->productModel->find($id);
     $this->productModel->delete($id);
 
     return redirect('produk')->with('success', 'Data Berhasil Dihapus');
-}
+    }
+
+    public function download()
+    {
+        // Ambil data produk dari database
+        $products = $this->productModel->findAll();
+
+        // Render view menjadi HTML
+        $html = view('produk/download_pdf', [
+            'products' => $products
+        ]);
+
+        // Nama file PDF
+        $filename = date('Y-m-d-H-i-s') . '-produk.pdf';
+
+        // Inisialisasi Dompdf
+        $dompdf = new Dompdf();
+
+        // Load HTML ke Dompdf
+        $dompdf->loadHtml($html);
+
+        // Setting ukuran kertas dan orientasi
+        $dompdf->setPaper('A4', 'portrait');
+
+        // Generate PDF
+        $dompdf->render();
+
+        // Download / tampilkan PDF
+        $dompdf->stream($filename, [
+            'Attachment' => true
+        ]);
+    }
 }

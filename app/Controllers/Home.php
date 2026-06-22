@@ -9,18 +9,17 @@ class Home extends BaseController
 
     function __construct(){
         helper(['number', 'form']);
-      $this->productModel = new ProductModel();
+        $this->productModel = new ProductModel();
     }
 
     public function index()
     {
-        $products = $this->productModel->findAll(3);
+        $products = $this->productModel->findAll();
         $data['products'] = $products;
 
         return view('v_home', $data);
     }
 
-    //Method Profil
     public function profil()
     {
         if (!session()->get('isLoggedIn')) {
