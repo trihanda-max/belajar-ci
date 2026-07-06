@@ -50,7 +50,9 @@ class Autoload extends AutoloadConfig
      * location on the drive. Classes loaded in this manner will have
      * slightly faster performance because they will not have to be
      * searched for within one or more directories as they would if they
-     * were being autoloaded through a namespace.
+     * were being autoloaded through a searching for within one or more
+     * directories as they would if they were being autoloaded through a
+     * namespace.
      *
      * Prototype:
      *   $classmap = [
@@ -76,7 +78,9 @@ class Autoload extends AutoloadConfig
      *
      * @var list<string>
      */
-    public $files = [];
+    public $files = [
+        APPPATH . 'Helpers/DiskonHelper.php'
+    ];
 
     /**
      * -------------------------------------------------------------------
@@ -90,8 +94,9 @@ class Autoload extends AutoloadConfig
      * @var list<string>
      */
     public $helpers = [
-    'url',
-    'form'
-];
+        'url',
+        'form',
+        'diskon'
+    ];
     
 }
